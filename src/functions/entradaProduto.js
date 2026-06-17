@@ -2,11 +2,7 @@ const cadastrarProduto = require('./cadastrarProduto');
 const carregarProdutos = require('./carregarProdutos');
 const consultarProdutos = require('./consultarProdutos');
 const salvarProdutos = require('./salvarProdutos');
-const readline = require('readline/promises');
-const rl = readline.createInterface({
-    input: process.stdin,
-    output: process.stdout});
-
+const rl = require('../readline/rl');
 
 async function entradaProduto() {
     console.log("\n=== Entrada de Produto ===");

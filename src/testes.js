@@ -1,13 +1,8 @@
-const readline = require('readline/promises');
+const rl = require('./readline/rl');
 const cadastrarProduto = require('./functions/cadastrarProduto');
 const carregarProdutos = require('./functions/carregarProdutos');
 const consultarProdutos = require('./functions/consultarProdutos'); 
 const entradaProduto = require('./functions/entradaProduto');
-
-const rl = readline.createInterface({
-    input: process.stdin,
-    output: process.stdout});
-
 
 async function menu() {
 
@@ -60,11 +55,11 @@ async function menu() {
             console.log("Opção inválida!");
     }
 
-   /* await rl.question(
+    await rl.question(
         "\nPressione ENTER para voltar ao menu..."
-    );*/
+    );
 
-    // await menu();
+    await menu();
 }
 
 async function main() {

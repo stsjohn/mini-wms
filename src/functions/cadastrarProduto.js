@@ -1,14 +1,8 @@
-const readline = require('readline/promises');
+const rl = require('../readline/rl');
 const fs = require('fs/promises');
-
 const salvarProdutos = require('./salvarProdutos');
 const consultarProdutos = require('./consultarProdutos');
 const carregarProdutos = require('./carregarProdutos');
-
-const rl = readline.createInterface({
-    input: process.stdin,
-    output: process.stdout
-});
 
 async function cadastrarProduto() {
 
@@ -21,6 +15,7 @@ async function cadastrarProduto() {
     let endereco = await rl.question(
         "Digite o endereço do produto: "
     );
+    let id =++produtos.length;
 
     if (produtos.some(p => p.endereco === endereco)) {
         console.log("Endereço já cadastrado! Tente novamente.");
